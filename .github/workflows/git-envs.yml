@@ -23,7 +23,7 @@ jobs:
 
     - name: Extract Commit Info
       id: extract_commit_info
-      uses: nextbillion-ai/actions/git-envs@master
+      uses: ./git-envs
 
     - name: Use Extracted Info
       run: |
@@ -42,7 +42,7 @@ jobs:
 
     - name: Extract Commit Info
       id: extract_commit_info
-      uses: nextbillion-ai/actions/git-envs@master
+      uses: ./git-envs
 
     - name: Use Extracted Info
       run: |

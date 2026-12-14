@@ -20,7 +20,7 @@ jobs:
 
     - name: get access key
       id: get_access_key
-      uses: nextbillion-ai/actions/gh-access-key@master
+      uses: ./gh-access-key
       with:
         nb-cicd-bot-pk: ${{ secrets.NB_CICD_BOT_PK }}
 
@@ -47,7 +47,7 @@ jobs:
 
     - name: get access key
       id: get_access_key
-      uses: nextbillion-ai/actions/gh-access-key@master
+      uses: ./gh-access-key
       with:
         nb-cicd-bot-pk: ${{ secrets.NB_CICD_BOT_PK }}
 
