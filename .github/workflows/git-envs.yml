@@ -4,10 +4,14 @@ on:
     branches: ["master"]
     paths:
       - 'git-envs/**'
+  pull_request:
+    paths:
+      - 'git-envs/**'
+      - '.github/workflows/git-envs.yml'
 
 jobs:
   test:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
     - name: chown
       run: |
@@ -19,7 +23,7 @@ jobs:
 
     - name: Extract Commit Info
       id: extract_commit_info
-      uses: nextbillion-ai/actions/git-envs@master
+      uses: ./git-envs
 
     - name: Use Extracted Info
       run: |
@@ -28,7 +32,7 @@ jobs:
         echo "Commit Author: $CI_COMMIT_AUTHOR"
         echo "Commit Tag: $CI_COMMIT_TAG"
   container-test:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     container:
       image: ubuntu
 
@@ -38,7 +42,7 @@ jobs:
 
     - name: Extract Commit Info
       id: extract_commit_info
-      uses: nextbillion-ai/actions/git-envs@master
+      uses: ./git-envs
 
     - name: Use Extracted Info
       run: |
