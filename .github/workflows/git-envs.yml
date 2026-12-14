@@ -4,6 +4,10 @@ on:
     branches: ["master"]
     paths:
       - 'git-envs/**'
+  pull_request:
+    paths:
+      - 'git-envs/**'
+      - '.github/workflows/git-envs.yml'
 
 jobs:
   test:
