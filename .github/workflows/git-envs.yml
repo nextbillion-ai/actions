@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
     - name: chown
       run: |
@@ -28,7 +28,7 @@ jobs:
         echo "Commit Author: $CI_COMMIT_AUTHOR"
         echo "Commit Tag: $CI_COMMIT_TAG"
   container-test:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     container:
       image: ubuntu
 

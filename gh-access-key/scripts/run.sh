@@ -49,6 +49,8 @@ getToken(){
         -H "Accept: application/vnd.github+json" \
         https://api.github.com/app/installations/$INSTALLATION_ID/access_tokens 2>/dev/null | grep '"token":' | awk -F'"' '{print $4}')
     #echo botTokenResponse: $botTokenResponse
+    # Mask the token so later steps that print it do not leak it into public logs.
+    echo "::add-mask::$botToken"
     echo "GH_ACCESS_KEY=$botToken" >> $GITHUB_ENV
     if ls ./.git &>/dev/null;then
         if command -v git >/dev/null 2>&1; then
